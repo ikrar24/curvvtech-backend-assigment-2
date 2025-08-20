@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listDevices, createDevice, updateDevice, heartbeat } from '../controllers/devices.controller.js';
+import { auth } from '../middlewares/auth.js';
+import { deviceLimiter } from '../middlewares/rateLimit.js';
+import { cacheMiddleware } from '../utils/cache.js';
+const r = Router();
+r.get('/', auth, deviceLimiter, cacheMiddleware(()=>'devices:list', 60*15), listDevices);
+r.post('/', auth, deviceLimiter, createDevice);
+r.put('/:id', auth, deviceLimiter, updateDevice);
+r.post('/:id/heartbeat', auth, heartbeat);
+export default r;

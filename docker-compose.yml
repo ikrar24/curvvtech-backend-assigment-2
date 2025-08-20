@@ -1,0 +1,29 @@
+version: '3.9'
+services:
+  api:
+    build: .
+    container_name: curvvtech-api
+    env_file: .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo
+      - redis
+    volumes:
+      - ./:/app
+      - exports:/app/public/exports
+  mongo:
+    image: mongo:7
+    container_name: curvvtech-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+  redis:
+    image: redis:7-alpine
+    container_name: curvvtech-redis
+    ports:
+      - "6379:6379"
+volumes:
+  mongodata:
+  exports:
